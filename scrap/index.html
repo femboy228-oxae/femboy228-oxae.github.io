@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Калькулятор сдачи авто на металлолом Nova RP · Wikihelp_Novarp</title>
+<meta name="description" content="Экспериментальный расчёт металлолома при утилизации авто в Nova RP. Сравни продажу металла с выплатой государства — 25% госстоимости.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wikihelp_Novarp">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Калькулятор сдачи авто на металлолом Nova RP · Wikihelp_Novarp">
+<meta property="og:description" content="Экспериментальный расчёт металлолома при утилизации авто в Nova RP. Сравни продажу металла с выплатой государства — 25% госстоимости.">
+<link rel="canonical" href="https://femboy228-oxae.github.io/scrap/"><meta property="og:url" content="https://femboy228-oxae.github.io/scrap/"><link rel="icon" href="/favicon.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="/style.css?v=winter-v4-final"><script src="/season.js?v=stage5" defer></script><script src="/app.js?v=winter-v4-final" defer></script><link rel="stylesheet" href="/scrap.css"><script src="/scrap.js" defer></script><link rel="stylesheet" href="/winter.css?v=3" id="winter-theme"><link rel="stylesheet" href="/winter-theme.css" data-wfx="theme"><script src="/winter-shim.js" data-wfx="shim"></script></head>
+<body><aside><a class="brand" href="/"><span class="brand-icon">W</span><span>Wikihelp_<span class="accent">Novarp</span><small>NOVA ROLE PLAY</small></span></a><div class="nav-caption">БАЗА ЗНАНИЙ</div><nav aria-label="Разделы"><a href="/">⌂ <span>Главная</span></a><a class="winter-nav" href="/battle-pass/"><span aria-hidden="true">❄</span> <span>Боевой пропуск</span></a><a href="/start/">▷ <span>Как начать играть</span></a><a href="/beginners/">✧ <span>Новичкам</span></a><a href="/monitor/">▥ <span>Мониторинг онлайна</span></a><a href="/events/">▦ <span>Календарь событий</span></a><a href="/event-rules/">§ <span>Правила мероприятий</span></a><a href="/map/">⌖ <span>Интерактивная карта</span></a><a href="/cars/">▰ <span>Автомобили</span></a><details class="nav-calculators" open><summary aria-expanded="true" aria-controls="nav-calculator-links"><span aria-hidden="true">▦</span><span>Калькуляторы</span><span class="nav-chevron" aria-hidden="true">▾</span></summary><div id="nav-calculator-links"><a href="/tuning/">⌁ <span>Калькулятор тюнинга</span></a><a href="/resale/">⇄ <span>Калькулятор перекупа</span></a><a href="/scrap/">◇ <span>Калькулятор металлолома</span></a></div></details><a href="/jobs/">⚒ <span>Работы</span></a><a href="/crafts/">◇ <span>Крафты</span></a><a href="/auto-tools/">⚙ <span>Авто-инструменты</span></a><a href="/buyer-prices/">＄ <span>Максимальные цены скупщика</span></a><a href="/pets/">♧ <span>Питомцы</span></a><a href="/timers/">◷ <span>Таймеры</span></a><a href="/skills/">↗ <span>Навыки</span></a></nav><div class="aside-bottom"><p>Сделано для игроков<br>Nova RP</p><small>Неофициальный проект</small></div></aside><div class="shell"><header><span class="header-label">NOVA RP <span class="muted">/ ОНЛАЙН СЕРВЕРОВ</span></span><div id="server-strip">Получаем данные…</div></header><main id="main" tabindex="-1"><div class="eyebrow">Автомобильные инструменты</div>
+<h1>Калькулятор сдачи авто на металлолом</h1>
+<p class="lead">Сравни выплату государства с продажей металлолома. Все суммы — в игровых виртах.</p>
+<form id="scrap-form" class="scrap-layout" novalidate>
+<section class="card scrap-section scrap-inputs">
+<h2>Стоимость автомобиля и металла</h2>
+<label for="scrap-state">Государственная стоимость автомобиля, вирты</label>
+<input id="scrap-state" name="state_price" type="text" inputmode="numeric" maxlength="24" placeholder="Например, 9 000 000" required aria-describedby="scrap-state-error">
+<p id="scrap-state-error" class="scrap-error" hidden></p>
+<label for="scrap-unit">Цена продажи 1 ед. металлолома, вирты</label>
+<input id="scrap-unit" name="scrap_unit_price" type="text" inputmode="decimal" maxlength="28" placeholder="Например, 20 000" aria-describedby="scrap-unit-error">
+<p id="scrap-unit-error" class="scrap-error" hidden></p>
+<button type="submit" class="primary">Рассчитать</button>
+</section>
+<section class="card scrap-section scrap-summary" aria-labelledby="scrap-result-title">
+<h2 id="scrap-result-title">Что выгоднее?</h2>
+<p id="scrap-recommendation" class="scrap-verdict" role="status">Введи госстоимость и цену металла для сравнения.</p>
+<dl class="scrap-results">
+<div><dt>Количество металлолома</dt><dd><output data-result="min_metal">—</output> – <output data-result="max_metal">—</output> <small>ед.</small></dd></div>
+<div><dt>Выплата государства · 25%</dt><dd><output data-result="government_payout" data-money>—</output></dd></div>
+<div><dt>Продажа металлолома</dt><dd><output data-result="minimum_scrap_revenue" data-money>—</output> – <output data-result="maximum_scrap_revenue" data-money>—</output></dd></div>
+</dl>
+    <details class="scrap-actual"><summary>Уже разобрал машину? Указать количество металла</summary>
+
+      <label for="scrap-actual">Фактически полученное количество металла — необязательно</label>
+      <input id="scrap-actual" name="actual_metal" type="text" inputmode="numeric" maxlength="24" placeholder="Например, 110" aria-describedby="scrap-actual-error">
+      <p id="scrap-actual-error" class="scrap-error" hidden></p>
+      <dl class="scrap-results">
+        <div><dt>Выручка по фактическому количеству</dt><dd><output data-result="actual_revenue" data-money>—</output></dd></div>
+        <div><dt>Разница с выплатой государства</dt><dd><output data-result="actual_difference" data-money data-signed>—</output></dd></div>
+      </dl>
+      <p id="scrap-actual-verdict" role="status"></p>
+      <p id="scrap-outside" class="notice warning" hidden>Фактическое количество выходит за предполагаемый диапазон. Расчёт по твоему значению выполнен; экспериментальная формула может не учитывать этот случай.</p>
+    </details>
+
+</section>
+</form>
+<p id="scrap-status" role="status">Введи госстоимость автомобиля.</p>
+<noscript><p class="notice warning">Для расчёта нужен JavaScript.</p></noscript>
+<nav class="actions" aria-label="Связанные автомобильные разделы"><a class="button" href="/cars/">Каталог автомобилей</a><a class="button" href="/tuning/">Калькулятор тюнинга</a><a class="button" href="/resale/">Калькулятор перекупа</a></nav>
+</main><footer class="site-footer">
+  <strong class="footer-brand">Wikihelp_Novarp</strong>
+  <p>Wikihelp_Novarp — независимый справочник об игровом процессе Nova RP. Материалы предназначены для игроков. Мы не поддерживаем и не пропагандируем противоправные действия в реальной жизни. Информацию собираем вручную из открытых данных в игре и официальных публикаций проекта, а игровые механики проверяем самостоятельно. <a href="https://novarp.ru/">Официальный сайт Nova RP</a>.</p><button type="button" class="winter-toggle" aria-pressed="false" hidden>Снег</button>
+</footer></div><div id="toast" role="status" hidden></div><script src="/winter-fx.js" data-wfx="fx" defer></script></body></html>
+

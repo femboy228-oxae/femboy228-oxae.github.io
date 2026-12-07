@@ -1,0 +1,407 @@
+/* ============================================================
+   Nova RP Wiki — WINTER VOID
+   black + purple, snow, frost, shader-driven glow
+   layered on top of the original stylesheets
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+  --bg: #050309;
+  --surface: #120c1b;
+  --border: #2b1f3d;
+  --text: #f2ecfb;
+  --muted: #a294bb;
+  --lime: #b98cf0;
+  --orange: #f0a8ff;
+
+  --wv-void: #040207;
+  --wv-ink: #0a0612;
+  --wv-purple: #8b5cf6;
+  --wv-violet: #c084fc;
+  --wv-pink: #f0abfc;
+  --wv-glow: rgba(168, 85, 247, 0.28);
+  --wv-glass: rgba(16, 10, 26, 0.58);
+  --wv-glass-2: rgba(24, 14, 38, 0.72);
+  --wv-edge: rgba(168, 85, 247, 0.20);
+  --wv-edge-2: rgba(192, 132, 252, 0.42);
+  --wv-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(168, 85, 247, 0.07);
+}
+
+html {
+  background: var(--wv-void);
+}
+
+body {
+  background: transparent !important;
+  color: var(--text);
+  position: relative;
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.42);
+  color: #fff;
+}
+
+/* ---------- scrollbars ---------- */
+* {
+  scrollbar-color: #4c2f78 transparent;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(10, 6, 18, 0.7); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5b2f96, #32185a);
+  border-radius: 99px;
+  border: 2px solid rgba(6, 3, 12, 0.9);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #8b5cf6, #4c1d95); }
+
+/* ---------- sidebar ---------- */
+body > aside {
+  z-index: 80;
+  background:
+    radial-gradient(120% 40% at 0% 0%, rgba(124, 58, 237, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(20, 11, 32, 0.94), rgba(7, 4, 13, 0.97)) !important;
+  border-right: 1px solid var(--wv-edge) !important;
+  box-shadow: 1px 0 0 rgba(192, 132, 252, 0.06), 40px 0 90px -60px rgba(139, 92, 246, 0.9);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+aside .brand {
+  text-shadow: 0 0 26px rgba(192, 132, 252, 0.5);
+}
+aside .brand-icon {
+  background: linear-gradient(150deg, #c084fc, #6d28d9) !important;
+  color: #0b0614 !important;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+aside .brand .accent {
+  background: linear-gradient(100deg, #f5d0fe, #c084fc 45%, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+aside .nav-caption {
+  color: #7f6c9c !important;
+  letter-spacing: 0.16em;
+}
+
+aside nav a {
+  border-radius: 10px;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+aside nav a:hover {
+  background: linear-gradient(100deg, rgba(109, 40, 217, 0.34), rgba(139, 92, 246, 0.10)) !important;
+  color: #fff !important;
+  box-shadow: inset 2px 0 0 #c084fc, 0 0 24px -8px rgba(168, 85, 247, 0.85);
+  transform: translateX(2px);
+}
+aside nav a[aria-current="page"] {
+  background: linear-gradient(100deg, rgba(124, 58, 237, 0.42), rgba(60, 20, 110, 0.28)) !important;
+  color: #fdf4ff !important;
+  box-shadow: inset 2px 0 0 #e9d5ff, 0 0 30px -10px rgba(192, 132, 252, 0.9);
+}
+aside nav a.winter-nav {
+  background: linear-gradient(105deg, #3a1d63, #241040) !important;
+  border: 1px solid rgba(192, 132, 252, 0.34) !important;
+  color: #f3e8ff !important;
+  box-shadow: 0 0 26px -12px rgba(192, 132, 252, 0.9);
+}
+aside nav a.winter-nav:hover {
+  background: linear-gradient(105deg, #55258f, #33155c) !important;
+  box-shadow: inset 2px 0 #f5d0fe, 0 0 30px -8px rgba(240, 171, 252, 0.9);
+}
+.nav-calculators > summary:hover {
+  color: #f5d0fe !important;
+}
+.nav-calculators > div a {
+  border-left: 1px solid rgba(168, 85, 247, 0.22);
+}
+.aside-bottom {
+  border-top: 1px solid rgba(168, 85, 247, 0.14);
+}
+
+/* ---------- shell / header ---------- */
+.shell {
+  flex: 1;
+}
+.shell > header {
+  position: relative;
+  z-index: 60;
+  background: linear-gradient(105deg, rgba(10, 6, 18, 0.55) 40%, rgba(88, 28, 135, 0.22)) !important;
+  border-bottom: 1px solid var(--wv-edge);
+  backdrop-filter: blur(16px) saturate(130%);
+}
+.header-label {
+  letter-spacing: 0.12em;
+}
+#server-strip {
+  border-radius: 99px;
+  padding: 6px 14px !important;
+  background: var(--wv-glass);
+  border: 1px solid var(--wv-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+#server-strip .dot,
+.server-chip .dot {
+  box-shadow: 0 0 12px currentColor;
+}
+
+/* ---------- typography ---------- */
+main h1 {
+  background: linear-gradient(96deg, #ffffff 6%, #f3d9ff 38%, #c084fc 74%, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 60px rgba(139, 92, 246, 0.28);
+  letter-spacing: -0.015em;
+}
+main h2 {
+  color: #f6ecff;
+  text-shadow: 0 0 34px rgba(168, 85, 247, 0.28);
+}
+main h2::after,
+.section-head h2::after {
+  background: linear-gradient(90deg, #c084fc, rgba(139, 92, 246, 0));
+}
+.eyebrow {
+  color: #d8b4fe !important;
+  letter-spacing: 0.24em;
+  text-shadow: 0 0 22px rgba(192, 132, 252, 0.6);
+}
+.lead {
+  color: #cbb8e4;
+}
+main a:not(.button):not([class*="card"]):not(.brand) {
+  color: #d6b4ff;
+  text-decoration-color: rgba(192, 132, 252, 0.45);
+}
+main a:not(.button):not([class*="card"]):not(.brand):hover {
+  color: #f5d0fe;
+  text-decoration-color: #f0abfc;
+}
+
+/* ---------- glass panels ---------- */
+:is(.card, .guide-card, .craft-card, .event-card, .job-card, .vehicle-card,
+    .skill-card, .promo-card, .er-card, .er-note, .er-warning, .er-disclaimer,
+    .er-summary, .er-reference, .er-toc, .er-document-tools,
+    .calendar-panel, .timer-dashboard, .map-side, .map-caption,
+    .we-card, .we-board, .we-panel, .we-detail,
+    .halloween-feature, .halloween-notice, .halloween-activity, .halloween-award,
+    .home-video, .discord-card, .promo-reward, .monitor-server, .monitor-history,
+    .start-step-media, .guide-section, .guide-note, .guide-facts,
+    .bunker-video, .news-item, .recipe, .onboarding-hero, .onboarding-promo,
+    .skill-list, .two > div, .grid > article) {
+  background:
+    linear-gradient(168deg, rgba(38, 20, 62, 0.62), rgba(10, 6, 18, 0.72)) !important;
+  border: 1px solid var(--wv-edge) !important;
+  border-radius: 14px;
+  backdrop-filter: blur(12px) saturate(125%);
+  box-shadow: var(--wv-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+:is(.card, .guide-card, .craft-card, .event-card, .job-card, .vehicle-card,
+    .skill-card, .promo-card, .er-card, .we-card, .halloween-feature,
+    .halloween-activity, .halloween-award, .home-video, .recipe, .news-item):hover {
+  border-color: var(--wv-edge-2) !important;
+  box-shadow: 0 22px 60px -26px rgba(139, 92, 246, 0.85), 0 0 0 1px rgba(192, 132, 252, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+:is(.card, .guide-card, .craft-card, .event-card, .job-card, .vehicle-card,
+    .skill-card, .promo-card, .er-card, .home-video, .recipe):hover {
+  transform: translateY(-2px);
+}
+.card-icon, .halloween-award-icon, .job-image, .craft-image, .vehicle-photo {
+  filter: saturate(115%) contrast(104%);
+}
+
+/* ---------- forms & buttons ---------- */
+button, .button {
+  border-radius: 10px;
+  border: 1px solid var(--wv-edge);
+  background: linear-gradient(160deg, #241535, #140b22);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+button:hover, .button:hover {
+  border-color: var(--wv-edge-2);
+  box-shadow: 0 0 24px -8px rgba(168, 85, 247, 0.85);
+}
+button:active, .button:active { transform: translateY(1px); }
+button.primary, .button.primary {
+  background: linear-gradient(105deg, #c084fc, #7c3aed 70%, #5b21b6);
+  color: #0b0614;
+  border-color: rgba(233, 213, 255, 0.6);
+  box-shadow: 0 10px 30px -14px rgba(168, 85, 247, 1), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-weight: 700;
+}
+button.primary:hover, .button.primary:hover {
+  filter: brightness(1.08);
+}
+input, select, textarea {
+  background: rgba(8, 5, 15, 0.78) !important;
+  border: 1px solid #3a2a52 !important;
+  border-radius: 9px;
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #a855f7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18), 0 0 24px -8px rgba(192, 132, 252, 0.9);
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 3px;
+}
+input[type="checkbox"] { accent-color: #a855f7; }
+
+/* ---------- tables ---------- */
+.table-wrap {
+  border: 1px solid var(--wv-edge);
+  border-radius: 12px;
+  background: rgba(10, 6, 18, 0.55);
+  overflow: hidden;
+}
+table th {
+  background: linear-gradient(180deg, rgba(76, 29, 149, 0.55), rgba(30, 14, 48, 0.6)) !important;
+  color: #e9d5ff !important;
+  letter-spacing: 0.04em;
+}
+table tr:nth-child(2n) td { background: rgba(124, 58, 237, 0.05); }
+table tr:hover td { background: rgba(168, 85, 247, 0.10); }
+table td, table th { border-color: rgba(168, 85, 247, 0.13) !important; }
+
+/* ---------- pills / chips / tags ---------- */
+:is(.pill, .tag, .chip, .meta, .we-chip, .event-badges > *) {
+  border-color: var(--wv-edge) !important;
+}
+.pill, .we-chip {
+  background: rgba(76, 29, 149, 0.34) !important;
+  color: #e9d5ff !important;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- palette harmonisation: stray greens / cyans / ambers ---------- */
+[data-server="newera"] { --server-color: #c084fc; }
+[data-server="mirage"] { --server-color: #a78bfa; }
+[data-server="horizon"] { --server-color: #f0abfc; }
+
+.vehicle-price {
+  color: #e9d5ff !important;
+  text-shadow: 0 0 18px rgba(192, 132, 252, 0.45);
+}
+.vehicle-rating-bar,
+.we-bar {
+  background: rgba(76, 29, 149, 0.45) !important;
+}
+.vehicle-rating-bar span,
+.we-bar span {
+  background: linear-gradient(90deg, #c084fc, #7c3aed) !important;
+}
+.price-max, .is-teal, .is-blue { color: #d8b4fe !important; }
+.is-amber { color: #f0abfc !important; }
+.is-rose { color: #f5a3c7 !important; }
+.is-violet { color: #c084fc !important; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--wv-edge);
+  background: linear-gradient(180deg, transparent, rgba(10, 6, 18, 0.65));
+}
+.footer-social a:hover {
+  box-shadow: 0 0 26px -6px rgba(192, 132, 252, 0.95);
+  border-color: var(--wv-edge-2) !important;
+}
+
+/* ---------- dialog / toast ---------- */
+dialog {
+  background: linear-gradient(170deg, #1a0f2a, #0a0612) !important;
+  border: 1px solid var(--wv-edge-2) !important;
+  box-shadow: 0 40px 120px -40px rgba(139, 92, 246, 0.9);
+}
+dialog::backdrop {
+  background: rgba(3, 1, 6, 0.78);
+  backdrop-filter: blur(6px);
+}
+#toast {
+  background: linear-gradient(105deg, #c084fc, #7c3aed) !important;
+  color: #0b0614 !important;
+  box-shadow: 0 20px 60px -24px rgba(168, 85, 247, 1);
+}
+
+/* ---------- kill the original light-blue snow ---------- */
+.shell::after { content: none !important; }
+.winter-toggle { display: none !important; }
+
+/* ---------- FX layers (created by winter-fx.js) ---------- */
+#wfx-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.92;
+}
+#wfx-frost {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(140% 90% at 50% -18%, rgba(147, 51, 234, 0.16), transparent 58%),
+    radial-gradient(90% 70% at 108% 108%, rgba(88, 28, 135, 0.28), transparent 66%),
+    radial-gradient(70% 50% at -8% 96%, rgba(126, 34, 206, 0.16), transparent 70%);
+  mix-blend-mode: screen;
+}
+#wfx-drift {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.75;
+}
+#wfx-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 45;
+  pointer-events: none;
+}
+#wfx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* keep the fixed sidebar/header above the snow */
+body > aside { z-index: 80; }
+.shell > header { z-index: 70; }
+
+@media (prefers-reduced-motion: reduce) {
+  #wfx-drift { opacity: 0.7; }
+  :is(.card, .guide-card, .craft-card, .event-card, .job-card,
+      .vehicle-card, .skill-card, .promo-card):hover { transform: none; }
+}
+
+@media print {
+  #wfx-bg, #wfx-snow, #wfx-drift, #wfx-frost, #wfx-grain { display: none !important; }
+  body { background: #fff !important; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  #wfx-drift { height: 110px; }
+  #wfx-snow { opacity: 0.75; }
+}

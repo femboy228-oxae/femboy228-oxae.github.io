@@ -1,0 +1,69 @@
+.tuning-hero { margin-bottom: var(--grid-gap); }
+.tuning-hero p { margin: 0; max-width: 62ch; }
+.tuning-hero h1 { margin: 5px 0 8px; }
+.tuning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .48fr);
+  gap: var(--grid-gap);
+  align-items: start;
+}
+.tuning-form { display: grid; gap: var(--grid-gap); min-width: 0; }
+.tuning-form h2, .tuning-summary h2 { margin: 0 0 8px; }
+.tuning-form label { margin: 0; }
+.tuning-form p { margin: 8px 0 0; }
+.tuning-price label { max-width: 370px; }
+.tuning-price input, .tuning-summary dd { font-variant-numeric: tabular-nums; }
+.tuning-price #tuning-error { color: #ffc4cf; font-weight: 600; }
+.tuning-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 12px;
+}
+.tuning-form p + .tuning-options { margin-top: 10px; }
+.tuning-options label { color: var(--text); }
+.tuning-form .tuning-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  cursor: pointer;
+}
+.tuning-check:hover, .tuning-check:has(:checked) { border-color: #8c67b1; background: #30243c; }
+.tuning-check input { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+.tuning-insurance .tuning-check { width: fit-content; max-width: 100%; color: var(--text); }
+.tuning-form > button { justify-self: start; }
+.tuning-summary { position: sticky; top: 16px; }
+.tuning-summary dl { margin: 0; }
+.tuning-summary dl > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tuning-summary dt { color: var(--muted); }
+.tuning-summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.tuning-summary .tuning-total {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid #654b81;
+  border-radius: var(--control-radius);
+  background: #2d223a;
+}
+.tuning-total dt { color: var(--text); }
+.tuning-total dd { color: #ead5ff; font-size: clamp(23px, 2.5vw, 35px); }
+.tuning-summary #tuning-status { margin: 9px 0 0; font-size: 13px; }
+.tuning-summary #tuning-status:empty { display: none; }
+@media (max-width: 960px) {
+  .tuning-layout { grid-template-columns: 1fr; }
+  .tuning-summary { position: static; }
+}
+@media (max-width: 400px) {
+  .tuning-options { gap: 7px; }
+  .tuning-check { font-size: 14px; }
+}

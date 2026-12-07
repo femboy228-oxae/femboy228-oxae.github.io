@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Панель управления — Wikihelp_Novarp</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=winter-v4-final">
+<link rel="stylesheet" href="/winter-theme.css" data-wfx="theme">
+<style>
+  .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 120px; }
+  .admin-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+  .admin-head h1 { margin: 0; font-size: 30px; }
+  .admin-auth { display: grid; grid-template-columns: repeat(2, minmax(160px, 220px)) minmax(220px, 1fr) auto; gap: 8px; width: 100%; max-width: 860px; }
+  .admin-auth label, .post-form label { display: grid; gap: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .admin-tabs { display: flex; gap: 6px; margin: 18px 0; flex-wrap: wrap; }
+  .admin-tabs button { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(20, 12, 32, .6); color: var(--text); cursor: pointer; }
+  .admin-tabs button[aria-selected="true"] { background: linear-gradient(120deg, #7c3aed, #c084fc); color: #fff; border-color: transparent; }
+  .admin-grid { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 16px; }
+  .admin-list { display: grid; gap: 8px; align-content: start; }
+  .admin-item { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(20, 12, 32, .55); cursor: pointer; display: grid; gap: 3px; }
+  .admin-item[aria-current="true"] { border-color: #c084fc; box-shadow: 0 0 0 1px #c084fc inset; }
+  .admin-item small { color: var(--muted); }
+  .post-form { display: grid; gap: 12px; }
+  .post-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .post-form input, .post-form textarea, .admin-auth input, .page-editor textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(8, 4, 14, .75); color: var(--text); font: inherit;
+  }
+  .post-form textarea { min-height: 220px; resize: vertical; }
+  .post-form textarea[name=summary] { min-height: 70px; }
+  .page-editor textarea { min-height: 60vh; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; tab-size: 2; }
+  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .admin-status { font-size: 14px; color: var(--muted); min-height: 20px; }
+  .admin-status.ok { color: #c4b5fd; } .admin-status.err { color: #f5a3c7; }
+  .admin-card { padding: 16px; }
+  .admin-card h2 { margin: 0 0 10px; font-size: 18px; }
+  .online-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0; }
+  .online-grid div { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(20, 12, 32, .55); }
+  .online-grid b { display: block; font-size: 28px; color: #e9d5ff; }
+  .danger { color: #f5a3c7 !important; }
+  @media (max-width: 860px) { .admin-grid { grid-template-columns: 1fr; } .admin-auth { grid-template-columns: 1fr 1fr; } .post-form .row2 { grid-template-columns: 1fr; } }
+</style>
+<script src="/winter-shim.js" data-wfx="shim"></script>
+</head>
+<body>
+<div class="admin-wrap">
+  <header class="admin-head">
+    <div><div class="eyebrow">WIKIHELP_NOVARP</div><h1>Панель управления</h1>
+      <p class="admin-status" id="auth-status">Подключи репозиторий GitHub — правки публикуются сразу после пересборки сайта.</p></div>
+    <div class="admin-auth">
+      <label>Владелец<input id="gh-owner" placeholder="femboy228-oxae" autocomplete="off"></label>
+      <label>Репозиторий<input id="gh-repo" placeholder="femboy228-oxae.github.io" autocomplete="off"></label>
+      <label>Токен (fine-grained, Contents: Read and write)<input id="gh-token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+      <button class="primary" id="gh-connect" type="button">Подключить</button>
+    </div>
+  </header>
+
+  <nav class="admin-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="posts">Посты</button>
+    <button role="tab" aria-selected="false" data-tab="pages">Страницы</button>
+    <button role="tab" aria-selected="false" data-tab="online">Онлайн</button>
+  </nav>
+
+  <section id="tab-posts" role="tabpanel">
+    <div class="admin-grid">
+      <div class="admin-list" id="post-list"><div class="muted">Загружаем…</div></div>
+      <form class="card admin-card post-form" id="post-form" autocomplete="off">
+        <h2 id="post-form-title">Новый пост</h2>
+        <div class="row2">
+          <label>Заголовок<input name="title" required maxlength="120"></label>
+          <label>Адрес (slug)<input name="slug" required pattern="[a-z0-9-]+" placeholder="naprimer-obnovlenie"></label>
+        </div>
+        <div class="row2">
+          <label>Дата (МСК)<input name="date" type="date" required></label>
+          <label>Рубрика<input name="scope" placeholder="Обновление" maxlength="40"></label>
+        </div>
+        <label>Кратко (для ленты новостей)<textarea name="summary" required maxlength="400"></textarea></label>
+        <label>Текст (абзацы через пустую строку, **жирный**, «- » — список, «## » — подзаголовок)<textarea name="body" required></textarea></label>
+        <label><input name="published" type="checkbox" checked> Опубликован</label>
+        <div class="admin-actions">
+          <button class="primary" type="submit">Сохранить и опубликовать</button>
+          <button type="button" id="post-reset">Сбросить</button>
+          <button type="button" id="post-delete" class="danger">Удалить пост</button>
+          <span class="admin-status" id="post-status"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-pages" role="tabpanel" hidden>
+    <div class="admin-grid">
+      <div>
+        <form class="card admin-card" id="page-new" style="margin-bottom:12px">
+          <h2>Новая страница</h2>
+          <label>Путь (папка) в сайте<input id="page-new-path" placeholder="guides/newbie-cars/" required></label>
+          <div class="admin-actions" style="margin-top:8px"><button class="primary" type="submit">Создать</button><span class="admin-status" id="page-new-status"></span></div>
+        </form>
+        <div class="admin-list" id="page-list"><div class="muted">Загружаем…</div></div>
+      </div>
+      <div class="card admin-card page-editor">
+        <h2 id="page-editor-title">Страница не выбрана</h2>
+        <textarea id="page-html" spellcheck="false" placeholder="Выбери страницу слева"></textarea>
+        <div class="admin-actions" style="margin-top:10px">
+          <button class="primary" type="button" id="page-save">Сохранить</button>
+          <button type="button" id="page-reload">Отменить правки</button>
+          <span class="admin-status" id="page-status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-online" role="tabpanel" hidden>
+    <div class="card admin-card">
+      <h2>Синхронизация онлайна</h2>
+      <p class="muted">Workflow <code>sync-online</code> берёт цифры из публичного мониторинга gta5online.com каждые 10 минут и коммитит <code>_api/%2Fapi%2Fmonitor.json</code>. В браузере сайт также пробует живой запрос напрямую.</p>
+      <div class="online-grid" id="online-grid"></div>
+      <div class="admin-actions">
+        <button class="primary" type="button" id="online-sync-now">Обновить сейчас</button>
+        <button type="button" id="online-refresh">Перечитать</button>
+        <span class="admin-status" id="online-status"></span>
+      </div>
+      <h2 style="margin-top:18px">Последние запуски</h2>
+      <div class="admin-list" id="online-runs"><div class="muted">—</div></div>
+    </div>
+  </section>
+</div>
+<script src="/admin/admin.js"></script>
+<script src="/winter-fx.js" data-wfx="fx" defer></script>
+</body></html>

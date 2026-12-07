@@ -1,0 +1,34 @@
+.resale-intro { margin-bottom: var(--grid-gap); }
+.resale-intro h1 { margin: 5px 0 8px; }
+.resale-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr); align-items: start; gap: var(--grid-gap); }
+.resale-form { display: grid; gap: 12px; }
+.resale-form h2 { margin: 0; }
+.resale-form label { margin: 0; }
+.resale-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.resale-fields label:last-child { grid-column: 1 / -1; }
+.resale-form fieldset { min-width: 0; padding: 12px; margin: 0; border: 1px solid var(--border); border-radius: var(--control-radius); }
+.resale-form fieldset legend { color: #dec6f7; padding: 0 6px; }
+.resale-form fieldset .resale-fields label:last-child { grid-column: auto; }
+.resale-form p, .resale-result p { margin: 0; }
+.resale-form button { justify-self: start; }
+#resale-error { color: #ffc4cf; }
+.resale-result { position: sticky; top: 16px; }
+.resale-result h2 { margin-bottom: 8px; }
+.resale-result dl { margin: 0 0 10px; }
+.resale-result dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.resale-result dt { color: var(--muted); }
+.resale-result dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.resale-result .resale-profit { padding: 12px; margin-block: 8px; border: 1px solid #654b81; border-radius: var(--control-radius); background: #2d223a; }
+.resale-profit dd { font-size: clamp(23px, 2.5vw, 34px); }
+.resale-result[data-outcome=profit] .resale-profit dd { color: #b8e0a1; }
+.resale-result[data-outcome=loss] .resale-profit dd { color: #ffb7c4; }
+.resale-result small { display: block; color: var(--muted); line-height: 1.5; }
+#resale-status { margin-top: 8px; }
+#resale-status:empty { display: none; }
+@media (max-width: 900px) { .resale-layout { grid-template-columns: 1fr; } .resale-result { position: static; } }
+@media (max-width: 460px) { .resale-fields { grid-template-columns: 1fr; } }
+.resale-dashboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.resale-dashboard .card{display:flex;flex-direction:column;gap:8px}.resale-dashboard span{font-size:13px;color:var(--muted)}.resale-dashboard strong{font-size:clamp(23px,2.4vw,34px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.resale-dashboard [data-journal-total=profit],.journal-profit{color:#99dfb2}.resale-dashboard .is-loss,.is-loss{color:#ffabb7}.resale-photo-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center}.resale-photo-preview{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);border-radius:10px;background:#111216;overflow:hidden;color:var(--muted);font-size:12px}.resale-photo-preview img{width:100%;height:100%;object-fit:contain}.resale-file-label input{max-width:100%;font-size:12px}.resale-photo-row .meta{margin:8px 0}.resale-sold-label{display:flex;align-items:center;gap:9px}.resale-sold-label input{width:19px;height:19px;margin:0;accent-color:var(--accent)}.resale-form [hidden],.journal-dialog [hidden]{display:none!important}.resale-journal{margin-top:22px}.resale-journal-heading{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}.resale-journal-heading h2{margin:0 auto 0 0}.resale-journal-heading label{margin:0}.journal-table-scroll{overflow:auto}.journal-days-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left;font-size:13px}.journal-days-table th,.journal-days-table td{padding:12px;border-bottom:1px solid var(--border);white-space:nowrap}.journal-days-table thead{background:#282039}.journal-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.journal-item{display:flex;gap:14px;align-items:start;padding:14px;background:#151318;border:1px solid var(--border);border-radius:12px;min-width:0}.journal-item-photo{width:110px;aspect-ratio:4/3;flex:0 0 110px;border-radius:8px;overflow:hidden;background:#111216;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}.journal-item-photo img{width:100%;height:100%;object-fit:contain}.journal-item-info{min-width:0;flex:1}.journal-item h4{margin:0 0 6px;overflow-wrap:anywhere}.journal-item p{margin:5px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.journal-item-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.journal-item-actions button{font-size:12px;min-height:34px;padding:6px 9px}.journal-day{margin-top:18px}.journal-dialog{width:min(470px,calc(100% - 28px));padding:22px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:14px}.journal-dialog::backdrop{background:#000b}.journal-dialog label{display:block;margin:12px 0}.journal-dialog input{width:100%}.journal-dialog-actions{display:flex;gap:10px;margin-top:20px}.journal-dialog h2{font-size:21px;overflow-wrap:anywhere}#journal-dialog-error{color:#ffb7c4;font-size:13px}#journal-status{font-size:13px;color:#d7bce9;overflow-wrap:anywhere}
+@media(max-width:1200px){.journal-items{grid-template-columns:minmax(0,1fr)}}@media(max-width:650px){.resale-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.resale-photo-row{grid-template-columns:95px minmax(0,1fr)}.journal-item{gap:10px;padding:10px}.journal-item-photo{width:80px;flex-basis:80px}.journal-days-table th,.journal-days-table td{padding:9px}.resale-journal-heading{align-items:start}.resale-journal-heading h2{width:100%}}
+
+.resale-result summary{font-size:19px;font-weight:700;cursor:pointer;list-style-position:inside}.resale-result[open] summary{margin-bottom:12px}
+@media(max-width:650px){.journal-table-scroll{overflow:visible}.journal-days-table,.journal-days-table tbody{display:block}.journal-days-table thead{display:none}.journal-days-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:8px;margin-bottom:10px;padding:8px;gap:9px}.journal-days-table th{grid-column:1/-1;padding:3px;border:0}.journal-days-table td{padding:3px;border:0;white-space:normal;overflow-wrap:anywhere}.journal-days-table td::before{content:attr(data-label);display:block;font-size:10px;color:var(--muted);margin-bottom:4px}}

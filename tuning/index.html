@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Калькулятор тюнинга Nova RP · Wikihelp_Novarp</title>
+<meta name="description" content="Рассчитай стоимость технического и внешнего тюнинга автомобиля и страховки в Nova RP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wikihelp_Novarp">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Калькулятор тюнинга Nova RP · Wikihelp_Novarp">
+<meta property="og:description" content="Рассчитай стоимость технического и внешнего тюнинга автомобиля и страховки в Nova RP.">
+<link rel="canonical" href="https://femboy228-oxae.github.io/tuning/"><meta property="og:url" content="https://femboy228-oxae.github.io/tuning/"><link rel="icon" href="/favicon.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="/style.css?v=winter-v4-final"><script src="/season.js?v=stage5" defer></script><script src="/app.js?v=winter-v4-final" defer></script><link rel="stylesheet" href="/winter.css?v=3" id="winter-theme"><link rel="stylesheet" href="/tuning.css"><script src="/tuning.js" defer></script><link rel="stylesheet" href="/winter-theme.css" data-wfx="theme"><script src="/winter-shim.js" data-wfx="shim"></script></head>
+<body><aside><a class="brand" href="/"><span class="brand-icon">W</span><span>Wikihelp_<span class="accent">Novarp</span><small>NOVA ROLE PLAY</small></span></a><div class="nav-caption">БАЗА ЗНАНИЙ</div><nav aria-label="Разделы"><a href="/">⌂ <span>Главная</span></a><a class="winter-nav" href="/battle-pass/"><span aria-hidden="true">❄</span> <span>Боевой пропуск</span></a><a href="/start/">▷ <span>Как начать играть</span></a><a href="/beginners/">✧ <span>Новичкам</span></a><a href="/monitor/">▥ <span>Мониторинг онлайна</span></a><a href="/events/">▦ <span>Календарь событий</span></a><a href="/event-rules/">§ <span>Правила мероприятий</span></a><a href="/map/">⌖ <span>Интерактивная карта</span></a><a href="/cars/">▰ <span>Автомобили</span></a><details class="nav-calculators" open><summary aria-expanded="true" aria-controls="nav-calculator-links"><span aria-hidden="true">▦</span><span>Калькуляторы</span><span class="nav-chevron" aria-hidden="true">▾</span></summary><div id="nav-calculator-links"><a href="/tuning/">⌁ <span>Калькулятор тюнинга</span></a><a href="/resale/">⇄ <span>Калькулятор перекупа</span></a><a href="/scrap/">◇ <span>Калькулятор металлолома</span></a></div></details><a href="/jobs/">⚒ <span>Работы</span></a><a href="/crafts/">◇ <span>Крафты</span></a><a href="/auto-tools/">⚙ <span>Авто-инструменты</span></a><a href="/buyer-prices/">＄ <span>Максимальные цены скупщика</span></a><a href="/pets/">♧ <span>Питомцы</span></a><a href="/timers/">◷ <span>Таймеры</span></a><a href="/skills/">↗ <span>Навыки</span></a></nav><div class="aside-bottom"><p>Сделано для игроков<br>Nova RP</p><small>Неофициальный проект</small></div></aside><div class="shell"><header><span class="header-label">NOVA RP <span class="muted">/ ОНЛАЙН СЕРВЕРОВ</span></span><div id="server-strip">Получаем данные…</div></header><main id="main" tabindex="-1"><header class="guide-hero tuning-hero">
+  <div>
+    <div class="eyebrow">АВТОМОБИЛЬНЫЕ ИНСТРУМЕНТЫ</div>
+    <h1>Расчёт стоимости тюнинга автомобиля</h1>
+    <p class="lead">Укажи госстоимость машины и выбери улучшения. Калькулятор покажет стоимость выбранных улучшений и страховки в виртах.</p>
+  </div>
+  <img src="/guide-images/tuning-coupe.webp" alt="" width="1100" height="619" decoding="async">
+</header>
+<div class="tuning-layout">
+  <form id="tuning-form" class="tuning-form" novalidate>
+    <section class="card tuning-price" aria-labelledby="tuning-price-title">
+      <h2 id="tuning-price-title">Государственная стоимость</h2>
+      <label>Цена автомобиля, вирты
+        <input name="price" type="text" inputmode="numeric" maxlength="18" placeholder="Например, 4 000 000" required aria-describedby="tuning-price-hint tuning-error">
+      </label>
+      <p id="tuning-price-hint">Госстоимость указана в информации о транспорте в игре.</p>
+      <p id="tuning-error" role="alert" hidden>Введи целое число от 0 до 1 000 000 000 000.</p>
+    </section>
+    <section class="card" aria-labelledby="tuning-tech-title">
+      <h2 id="tuning-tech-title">Технический тюнинг</h2>
+      <p>Выбери установленный уровень. В сумму войдут все уровни до него включительно.</p>
+      <div class="tuning-options">
+        <label>Двигатель<select data-level name="engine"><option value="0">Не установлено</option><option value="1">Уровень 1</option><option value="2">Уровень 2</option><option value="3">Уровень 3</option><option value="4">Уровень 4</option></select></label>
+        <label>Тормоза<select data-level name="brakes"><option value="0">Не установлено</option><option value="1">Уровень 1</option><option value="2">Уровень 2</option><option value="3">Уровень 3</option></select></label>
+        <label>Подвеска<select data-level name="suspension"><option value="0">Не установлено</option><option value="1">Уровень 1</option><option value="2">Уровень 2</option><option value="3">Уровень 3</option><option value="4">Уровень 4</option></select></label>
+        <label>Трансмиссия<select data-level name="transmission"><option value="0">Не установлено</option><option value="1">Уровень 1</option><option value="2">Уровень 2</option><option value="3">Уровень 3</option></select></label>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="tuning-exterior-title">
+      <h2 id="tuning-exterior-title">Внешний тюнинг</h2>
+      <p>Отметь установленные улучшения.</p>
+      <div class="tuning-options">
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="wheels"><span>Колёса</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="wheelColor"><span>Цвет колёс</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="horn"><span>Гудок</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="xenon"><span>Ксенон</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="headlightColor"><span>Цвет фар</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="turbo"><span>Турбонаддув</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="tint"><span>Тонировка</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="primaryColor"><span>Основной цвет кузова</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="secondaryColor"><span>Вторичный цвет кузова</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="accentColor"><span>Дополнительный цвет</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="finish"><span>Покрытие кузова</span></label>
+        <label class="tuning-check"><input type="checkbox" name="exterior" value="neon"><span>Неоновая подсветка</span></label>
+      </div>
+    </section>
+    <section class="card tuning-insurance" aria-labelledby="tuning-insurance-title">
+      <h2 id="tuning-insurance-title">Страховка</h2>
+      <label class="tuning-check"><input type="checkbox" name="insurance"> Страховка оформлена</label>
+    </section>
+    <button class="primary" type="submit">Рассчитать</button>
+  </form>
+  <section class="card tuning-summary" id="tuning-summary" aria-labelledby="tuning-summary-title">
+    <h2 id="tuning-summary-title">Стоимость, вирты</h2>
+    <dl>
+      <div><dt>Государственная стоимость</dt><dd data-result="price">—</dd></div>
+      <div><dt>Технический тюнинг</dt><dd data-result="technical">—</dd></div>
+      <div><dt>Внешний тюнинг</dt><dd data-result="exterior">—</dd></div>
+      <div><dt>Страховка</dt><dd data-result="insurance">—</dd></div>
+      <div class="tuning-total"><dt>Итого за улучшения и страховку</dt><dd data-result="total" aria-live="polite">—</dd></div>
+      <div><dt>Полный технический тюнинг</dt><dd data-result="fullTechnical">—</dd></div>
+    </dl>
+    <p id="tuning-status" role="status">Укажи госстоимость автомобиля, чтобы получить расчёт.</p>
+  </section>
+</div>
+<noscript><p class="notice warning">Для работы калькулятора включи JavaScript.</p></noscript>
+</main><footer class="site-footer">
+  <strong class="footer-brand">Wikihelp_Novarp</strong>
+  <p>Wikihelp_Novarp — независимый справочник об игровом процессе Nova RP. Материалы предназначены для игроков. Мы не поддерживаем и не пропагандируем противоправные действия в реальной жизни. Информацию собираем вручную из открытых данных в игре и официальных публикаций проекта, а игровые механики проверяем самостоятельно. <a href="https://novarp.ru/">Официальный сайт Nova RP</a>.</p><button type="button" class="winter-toggle" aria-pressed="false" hidden>Снег</button>
+</footer></div><div id="toast" role="status" hidden></div><script src="/winter-fx.js" data-wfx="fx" defer></script></body></html>
+

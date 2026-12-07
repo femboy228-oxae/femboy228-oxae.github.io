@@ -1,0 +1,52 @@
+body > aside { background-image:linear-gradient(155deg,#20253a 0%,transparent 40%); }
+aside nav a.winter-nav {
+  color:#c5e8ff;
+  background:linear-gradient(105deg,#303355,#24213a);
+  border:1px solid #535a84;
+}
+aside nav a.winter-nav:is(:hover,[aria-current="page"]) {
+  color:#f0f8ff;
+  background:linear-gradient(105deg,#3b4775,#30284b);
+  box-shadow:inset 2px 0 #b5dfff;
+}
+.shell > header { background-image:linear-gradient(105deg,transparent 58%,#25334b75); }
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  .shell::after {
+    content:"";
+    position:fixed;
+    z-index:1;
+    inset:-220px 0 0;
+    pointer-events:none;
+    opacity:.33;
+    background:
+      radial-gradient(circle at 22px 39px,#d1ebff 1px,transparent 2.2px),
+      radial-gradient(circle at 135px 160px,#ebf6ff 1.4px,transparent 2.5px),
+      radial-gradient(circle at 219px 98px,#a8d1ff .7px,transparent 1.7px);
+    background-size:277px 220px;
+    mask-image:linear-gradient(#000 14%,#0007 65%,transparent);
+    animation:wiki-winter-snow 17s linear infinite;
+  }
+}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  @keyframes wiki-winter-snow { to { transform:translateY(220px); } }
+}
+.winter-toggle[hidden] { display:none !important; }
+.site-footer .winter-toggle {
+  border:1px solid #4d5173;
+  color:#bed7ef;
+  background:#24223a;
+  border-radius:7px;
+  padding:4px 10px;
+  margin:4px;
+  font-size:.8rem;
+}
+.site-footer .winter-toggle[aria-pressed="true"] { border-color:#8b9bc8; color:#e0ecff; }
+html[data-snow="off"] .shell::after { content:none; }
+@media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+  html[data-snow-lite] .shell::after {
+    opacity:.20;
+    background:radial-gradient(circle at 22px 39px,#d1ebff 1px,transparent 2.2px);
+    background-size:277px 220px;
+    animation-duration:25s;
+  }
+}
