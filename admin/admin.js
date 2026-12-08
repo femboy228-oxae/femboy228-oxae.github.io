@@ -18,9 +18,13 @@
   async function gh(method, path, body, raw) {
     if (!cfg.token || !cfg.owner || !cfg.repo) throw new Error("Сначала подключи репозиторий.");
     let r;
+    // GitHub answers with its own caching layer; a repeated read right after a commit
+    // would hand back a stale sha and every write then fails with 409
+    const url = API + path + (path.includes("?") ? "&" : "?") + "t=" + Date.now();
     try {
-      r = await fetch(API + path, {
+      r = await fetch(url, {
         method,
+        cache: "no-store",
         headers: { Authorization: "Bearer " + cfg.token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(body ? { "Content-Type": "application/json" } : {}) },
         body: body ? JSON.stringify(body) : undefined,
       });
@@ -30,6 +34,7 @@
     if (r.status === 401) throw new Error("Токен не подошёл (401). Проверь токен и срок действия.");
     if (r.status === 403) throw new Error("Нет доступа (403). Нужны Contents: Read and write; для запуска workflow ещё Actions: Read and write.");
     if (r.status === 404) { const e = new Error("Не найдено (404): проверь owner/repo, ветку и путь файла."); e.notFound = true; throw e; }
+    if (r.status === 409) throw new Error("Файл успели изменить между чтением и записью (409). Обнови страницу (F5) и повтори.");
     if (!r.ok) {
       const details = await r.json().catch(() => ({}));
       throw new Error("GitHub HTTP " + r.status + (details.message ? ": " + details.message : ""));
