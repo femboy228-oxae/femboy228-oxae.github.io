@@ -48,8 +48,9 @@
   };
 
   // ---------- live online ----------
-  let live = { at: 0, promise: null };
+  let live = { at: 0, promise: null, failedAt: 0 };
   async function fetchLiveMonitor() {
+    if (live.failedAt && Date.now() - live.failedAt < 10 * 60_000) return null;
     if (Date.now() - live.at < 60_000 && live.promise) return live.promise;
     live.promise = (async () => {
       live.at = Date.now();
@@ -74,7 +75,7 @@
         })),
       };
     })();
-    try { return await live.promise; } catch { live.at = 0; return null; }
+    try { return await live.promise; } catch { live.failedAt = Date.now(); live.at = 0; live.promise = null; return null; }
   }
 
   // ---------- local posts ----------
