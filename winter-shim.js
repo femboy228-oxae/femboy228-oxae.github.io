@@ -92,8 +92,8 @@
   // Snapshot names on disk are encodeURIComponent(path) (e.g. "%2Fapi%2Fmonitor.json").
   // GitHub Pages decodes %XX once before the lookup, so the request needs a second encoding pass.
   const snapshotUrls = (key) => [
-    `${ROOT}/_api/${encodeURIComponent(key)}.json`,
     `${ROOT}/_api/${encodeURIComponent(encodeURIComponent(key))}.json`,
+    `${ROOT}/_api/${encodeURIComponent(key)}.json`,
   ];
   async function snapshot(p) {
     for (const key of reducedKeys(p)) {
