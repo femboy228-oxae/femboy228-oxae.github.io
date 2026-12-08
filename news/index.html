@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Изменения и обновления Nova RP · Wikihelp_Novarp</title>
+<meta name="description" content="Лента изменений справочника Wikihelp_Novarp: новые гайды, правки карты, цены автомобилей и обновления проекта Nova RP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wikihelp_Novarp">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Изменения и обновления Nova RP · Wikihelp_Novarp">
+<meta property="og:description" content="Лента изменений справочника Wikihelp_Novarp: новые гайды, правки карты, цены автомобилей и обновления проекта Nova RP.">
+<link rel="canonical" href="https://femboy228-oxae.github.io/news/"><meta property="og:url" content="https://femboy228-oxae.github.io/news/"><link rel="icon" href="/favicon.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="/style.css?v=winter-v4-final"><script src="/season.js?v=stage5" defer></script><script src="/app.js?v=winter-v4-final" defer></script><link rel="stylesheet" href="/winter.css?v=3" id="winter-theme"><link rel="stylesheet" href="/winter-theme.css" data-wfx="theme"><script src="/winter-shim.js?v=6" data-wfx="shim"></script></head>
+<body><aside><a class="brand" href="/"><span class="brand-icon">W</span><span>Wikihelp_<span class="accent">Novarp</span><small>NOVA ROLE PLAY</small></span></a><div class="nav-caption">БАЗА ЗНАНИЙ</div><nav aria-label="Разделы"><a href="/">⌂ <span>Главная</span></a><a class="winter-nav" href="/battle-pass/"><span aria-hidden="true">❄</span> <span>Боевой пропуск</span></a><a href="/start/">▷ <span>Как начать играть</span></a><a href="/beginners/">✧ <span>Новичкам</span></a><a href="/news/"><span aria-hidden="true">✎</span> <span>Изменения</span></a><a href="/monitor/">▥ <span>Мониторинг онлайна</span></a><a href="/events/">▦ <span>Календарь событий</span></a><a href="/event-rules/">§ <span>Правила мероприятий</span></a><a href="/map/">⌖ <span>Интерактивная карта</span></a><a href="/cars/">▰ <span>Автомобили</span></a><details class="nav-calculators"><summary aria-expanded="false" aria-controls="nav-calculator-links"><span aria-hidden="true">▦</span><span>Калькуляторы</span><span class="nav-chevron" aria-hidden="true">▾</span></summary><div id="nav-calculator-links"><a href="/tuning/">⌁ <span>Калькулятор тюнинга</span></a><a href="/resale/">⇄ <span>Калькулятор перекупа</span></a><a href="/scrap/">◇ <span>Калькулятор металлолома</span></a></div></details><a href="/jobs/">⚒ <span>Работы</span></a><a href="/crafts/">◇ <span>Крафты</span></a><a href="/auto-tools/">⚙ <span>Авто-инструменты</span></a><a href="/buyer-prices/">＄ <span>Максимальные цены скупщика</span></a><a href="/pets/">♧ <span>Питомцы</span></a><a href="/timers/">◷ <span>Таймеры</span></a><a href="/skills/">↗ <span>Навыки</span></a></nav><div class="aside-bottom"><p>Сделано для игроков<br>Nova RP</p><small>Неофициальный проект</small></div></aside><div class="shell"><header><span class="header-label">NOVA RP <span class="muted">/ ОНЛАЙН СЕРВЕРОВ</span></span><div id="server-strip">Получаем данные…</div></header><main id="main" tabindex="-1"><div class="eyebrow">НОВОСТИ САЙТА</div>
+<h1>Изменения и обновления</h1>
+<p class="lead">Что нового в справочнике: свежие гайды, правки данных, обновления карты и цен.</p>
+<input class="search" id="news-search" type="search" aria-label="Поиск новостей" placeholder="Поиск по тексту, рубрике, разделу">
+<div id="news-list" aria-live="polite"></div>
+<template id="news-item-template">
+  <article class="news-item">
+    <div class="row"><span class="news-date"></span><span class="tag news-scope"></span></div>
+    <p class="news-summary"></p>
+    <a class="source meta news-link" rel="noreferrer"></a>
+  </article>
+</template>
+<script>
+(() => {
+  const list = document.getElementById("news-list");
+  const search = document.getElementById("news-search");
+  const tpl = document.getElementById("news-item-template");
+  const PAGE = 12;
+  let current = 0, token = 0, ctrl = null;
+  const fmt = (value) => value ? new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "Europe/Moscow" }).format(new Date(value)) : "";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const absolute = (url) => { try { return new URL(url, location.origin).href; } catch { return "/"; } };
+
+  async function load(reset) {
+    const id = ++token;
+    if (reset) current = 0;
+    list.setAttribute("aria-busy", "true");
+    list.innerHTML = '<p class="muted">Загружаем изменения…</p>';
+    try {
+      const params = new URLSearchParams({ q: search.value.trim(), page: String(current + 1) });
+      const r = await fetch("/api/news?" + params);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      if (id !== token) return;
+      const items = data.items || [];
+      if (!items.length) { list.innerHTML = '<p class="empty">Ничего не найдено.</p>'; return; }
+      const frag = document.createDocumentFragment();
+      for (const item of items) {
+        const node = tpl.content.cloneNode(true);
+        node.querySelector(".news-date").textContent = fmt(item.publication_msk);
+        node.querySelector(".news-scope").textContent = item.scope || "";
+        node.querySelector(".news-summary").textContent = item.summary || "";
+        const link = node.querySelector(".news-link");
+        link.href = absolute(item.url);
+        link.textContent = item.local ? "Читать на сайте ↗" : "Первоисточник ↗";
+        if (item.local) link.removeAttribute("target");
+        else { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+        frag.append(node);
+      }
+      list.replaceChildren(frag);
+      const pages = Math.max(1, Math.ceil((data.total || items.length) / PAGE));
+      const nav = document.createElement("div");
+      nav.className = "toolbar pagination";
+      nav.innerHTML = '<button type="button" data-dir="-1">← Новее</button><span></span><button type="button" data-dir="1">Старее →</button>';
+      nav.querySelector("span").textContent = 'Страница ' + (current + 1) + " из " + pages;
+      nav.querySelector('[data-dir="-1"]').disabled = current === 0;
+      nav.querySelector('[data-dir="1"]').disabled = current + 1 >= pages;
+      nav.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-dir]");
+        if (!btn) return;
+        current = Math.max(0, current + Number(btn.dataset.dir));
+        load(false);
+        list.scrollIntoView({ block: "start", behavior: "smooth" });
+      });
+      list.append(nav);
+    } catch (err) {
+      if (id === token) list.innerHTML = '<p class="empty">Не удалось загрузить изменения. Попробуй обновить страницу.</p>';
+    } finally {
+      if (id === token) list.removeAttribute("aria-busy");
+    }
+  }
+
+  let timer;
+  search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load(true), 250); });
+  load(true);
+})();
+</script>
+</main><footer class="site-footer">
+  <strong class="footer-brand">Wikihelp_Novarp</strong>
+  <p>Wikihelp_Novarp — независимый справочник об игровом процессе Nova RP. Материалы предназначены для игроков. Мы не поддерживаем и не пропагандируем противоправные действия в реальной жизни. Информацию собираем вручную из открытых данных в игре и официальных публикаций проекта, а игровые механики проверяем самостоятельно. <a href="https://novarp.ru/">Официальный сайт Nova RP</a>.</p><button type="button" class="winter-toggle" aria-pressed="false" hidden>Снег</button>
+</footer></div><div id="toast" role="status" hidden></div><script src="/winter-fx.js" data-wfx="fx" defer></script></body></html>
+

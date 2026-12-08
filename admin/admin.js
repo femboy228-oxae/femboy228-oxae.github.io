@@ -77,7 +77,7 @@
         <p class="eyebrow">${esc(p.scope || "Запись")} · ${esc(p.date)}</p>
         <h1>${esc(p.title)}</h1>
         <div class="post-body">${renderBody(p.body)}</div>
-        <p class="meta"><a href="/events/">← Все изменения</a></p>
+        <p class="meta"><a href="/news/">← Все изменения</a></p>
       </article>
     </main>`)
     );

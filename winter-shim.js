@@ -127,7 +127,7 @@
       if (!res.ok) return res;
       const data = await res.json();
       const posts = (await localPosts()).filter((p) => p.published);
-      const items = posts.map((p) => ({ summary: p.summary, publication_msk: p.date, scope: p.scope || "Wikihelp_Novarp", url: `posts/${p.slug}/`, local: true }));
+      const items = posts.map((p) => ({ summary: p.summary, publication_msk: p.date, scope: p.scope || "Wikihelp_Novarp", url: `${location.origin}${ROOT}/posts/${p.slug}/`, local: true }));
       return json(200, { ...data, total: (data.total || 0) + items.length, items: [...items, ...(data.items || [])] });
     };
   }
