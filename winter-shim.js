@@ -17,10 +17,12 @@
     };
   }
 
-  const STATIC_HOST = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const STATIC_HOST = location.hostname !== "localhost" && location.hostname !== "127.0.0.1" && location.hostname !== "[::1]";
   const nativeFetch = window.fetch.bind(window);
   const KEEP = new Set(["mode", "page", "period"]);
-  const POSTS_FILE = "/_data/posts.json";
+  const ROOT = new URL(".", document.currentScript?.src || location.href).pathname.replace(/\/$/, "");
+  const sitePath = (p) => `${ROOT}${p}` || p;
+  const POSTS_FILE = sitePath("/_data/posts.json");
   const PROJECT_ID = "9fe437a5-dd9b-4adc-815f-5f5c0aca7d0a";
   const json = (status, body) => new Response(JSON.stringify(body), {
     status,
@@ -30,9 +32,19 @@
   const reducedKeys = (p) => {
     const q = p.indexOf("?");
     if (q < 0) return [p];
+    const base = p.slice(0, q);
+    if (base === "/api/map/points") return [p, ...Array.from({ length: 10 }, (_, i) => `${base}?mode=standard&page=${i + 1}`), base];
     const u = new URLSearchParams(p.slice(q + 1));
-    const keep = [...u].filter(([k]) => KEEP.has(k)).sort((a, b) => (a[0] < b[0] ? -1 : 1));
-    return [p, keep.length ? `${p.slice(0, q)}?${keep.map(([k, v]) => `${k}=${v}`).join("&")}` : p.slice(0, q)];
+    const keep = [...u].filter(([k]) => KEEP.has(k));
+    const variants = [p];
+    if (keep.length) {
+      for (const params of [keep, [...keep].sort((a, b) => a[0].localeCompare(b[0]))]) {
+        const value = new URLSearchParams(params).toString();
+        variants.push(`${base}?${value}`);
+      }
+    }
+    variants.push(base);
+    return [...new Set(variants)];
   };
 
   // ---------- live online ----------
@@ -54,6 +66,8 @@
           name: s.name,
           currentOnline: s.currentOnline,
           currentQueued: s.currentQueued,
+          todayPeak: s.todayPeak ?? null,
+          allTimeRecord: s.allTimeRecord ?? null,
           lastSeenAt: s.lastSeenAt,
           stale: false,
           queueStatus: s.currentQueued == null ? "unknown" : s.currentQueued > 0 ? "confirmed" : "none",
@@ -75,28 +89,40 @@
     return postsCache.list;
   }
 
+  // Snapshot names on disk are encodeURIComponent(path) (e.g. "%2Fapi%2Fmonitor.json").
+  // GitHub Pages decodes %XX once before the lookup, so the request needs a second encoding pass.
+  const snapshotUrls = (key) => [
+    `${ROOT}/_api/${encodeURIComponent(key)}.json`,
+    `${ROOT}/_api/${encodeURIComponent(encodeURIComponent(key))}.json`,
+  ];
   async function snapshot(p) {
     for (const key of reducedKeys(p)) {
-      const r = await nativeFetch(`/_api/${encodeURIComponent(key)}.json`, { cache: "no-cache" });
-      if (r.ok) return r;
+      for (const url of snapshotUrls(key)) {
+        const r = await nativeFetch(url, { cache: "no-cache" });
+        if (r.ok) return r;
+      }
     }
     return json(404, { error: "Нет снимка для этого запроса." });
   }
 
   if (STATIC_HOST) {
     window.fetch = async (input, init) => {
-      const url = typeof input === "string" ? input : input.url;
-      if (!url.startsWith("/api/")) return nativeFetch(input, init);
+      const rawUrl = typeof input === "string" ? input : input.url;
+      const parsed = new URL(rawUrl, location.href);
+      const url = parsed.pathname + parsed.search;
+      const isApiRequest = url.startsWith("/api/") || (ROOT && url.startsWith(`${ROOT}/api/`));
+      if (parsed.origin !== location.origin || !isApiRequest) return nativeFetch(input, init);
+      const apiUrl = ROOT && url.startsWith(`${ROOT}/api/`) ? url.slice(ROOT.length) : url;
       const method = ((init && init.method) || (typeof input !== "string" && input.method) || "GET").toUpperCase();
       if (method !== "GET") return json(501, { error: "Расчёт доступен только на сервере — в статической версии отключён." });
 
-      if (/^\/api\/monitor(\?|$)/.test(url)) {
+      if (/^\/api\/monitor(\?|$)/.test(apiUrl)) {
         const fresh = await fetchLiveMonitor();
         if (fresh) return json(200, fresh);
       }
-      const res = await snapshot(url);
-      if (!/^\/api\/news\?/.test(url)) return res;
-      const u = new URLSearchParams(url.split("?")[1] || "");
+      const res = await snapshot(apiUrl);
+      if (!/^\/api\/news(?:\?|$)/.test(apiUrl)) return res;
+      const u = new URLSearchParams(parsed.search);
       if (u.get("page") !== "1" || (u.get("q") || "").trim()) return res;
       if (!res.ok) return res;
       const data = await res.json();

@@ -45,12 +45,15 @@ if (process.argv[1] && /sync-online\.mjs$/.test(process.argv[1])) {
   const dir = path.join(root, "_api");
   await fs.mkdir(dir, { recursive: true });
   const file = path.join(dir, encodeURIComponent("/api/monitor") + ".json");
+  const plain = path.join(dir, "monitor.json");
   const prev = await fs.readFile(file, "utf8").catch(() => "");
   const next = JSON.stringify(data);
   if (prev !== next) {
     await fs.writeFile(file, next);
+    await fs.writeFile(plain, next);
     console.log("monitor updated:", data.servers.map((s) => `${s.name} ${s.currentOnline}`).join(", "));
   } else {
+    await fs.writeFile(plain, next).catch(() => {});
     console.log("monitor unchanged");
   }
 }
