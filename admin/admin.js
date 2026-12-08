@@ -234,8 +234,10 @@
       const { text } = await getFile("_api/%2Fapi%2Fmonitor.json");
       const m = text ? JSON.parse(text) : null;
       grid.innerHTML = m ? (m.servers || []).map((s) => `<div><span class="muted">${esc(s.name)}</span><b>${esc(s.currentOnline)}</b><small>обновлено ${esc(new Date(m.fetchedAt).toLocaleString("ru-RU"))}</small></div>`).join("") + (m.project ? `<div><span class="muted">Всего</span><b>${esc(m.project.currentOnline)}</b><small>пик сегодня ${esc(m.project.todayPeak)}</small></div>` : "") : '<div class="muted">Снимка ещё нет — запусти синхронизацию.</div>';
-      const runs = await gh("GET", `${repoPath()}/actions/runs?per_page=5`);
-      $("#online-runs").innerHTML = (runs.workflow_runs || []).map((r) => `<div class="admin-item"><strong>${esc(r.name)} — ${esc(r.status)}${r.conclusion ? " · " + esc(r.conclusion) : ""}</strong><small>${esc(new Date(r.updated_at).toLocaleString("ru-RU"))}</small></div>`).join("") || '<div class="muted">Запусков ещё не было.</div>';
+      const runs = await gh("GET", `${repoPath()}/actions/runs?per_page=10`);
+      const list = (runs.workflow_runs || []).filter((r) => /sync-online|online/i.test(r.name));
+      const shown = (list.length ? list : (runs.workflow_runs || [])).slice(0, 5);
+      $("#online-runs").innerHTML = shown.map((r) => `<div class="admin-item"><strong>${esc(r.name)} — ${esc(r.status)}${r.conclusion ? " · " + esc(r.conclusion) : ""}</strong><small>${esc(new Date(r.updated_at).toLocaleString("ru-RU"))}</small></div>`).join("") || '<div class="muted">Запусков ещё не было.</div>';
       status(st, "Данные из репозитория.", "ok");
     } catch (e) { status(st, e.message, "err"); }
   }
