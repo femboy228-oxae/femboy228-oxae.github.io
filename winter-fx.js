@@ -48,16 +48,16 @@
       float n1 = fbm(p * 2.05 - vec2(t * 0.42, t * 0.21) + w * 0.95);
       float n2 = fbm(p * 3.30 + vec2(-t * 0.24, t * 0.16) + w * 1.45);
 
-      vec3 col = vec3(0.014, 0.007, 0.024);
-      col += vec3(0.085, 0.028, 0.20) * smoothstep(0.24, 1.0, n1);
-      col += vec3(0.30,  0.10,  0.60) * pow(smoothstep(0.54, 0.97, n1 * n2 * 1.75), 1.5);
-      col += vec3(0.52,  0.20,  0.78) * pow(smoothstep(0.70, 1.0, n2), 2.1) * 0.75;
-      col += vec3(0.24,  0.05,  0.42) * pow(1.0 - uv.y, 2.4) * 0.55;
+      vec3 col = vec3(0.027, 0.006, 0.013);
+      col += vec3(0.20,  0.018, 0.055) * smoothstep(0.24, 1.0, n1);
+      col += vec3(0.60,  0.030, 0.120) * pow(smoothstep(0.54, 0.97, n1 * n2 * 1.75), 1.5);
+      col += vec3(0.82,  0.050, 0.180) * pow(smoothstep(0.70, 1.0, n2), 2.1) * 0.75;
+      col += vec3(0.44,  0.012, 0.070) * pow(1.0 - uv.y, 2.4) * 0.55;
 
       vec2 sp = floor(gl_FragCoord.xy / 3.0);
       float star = step(0.99915, hash(sp));
       float tw = 0.45 + 0.55 * sin(uTime * 1.9 + hash(sp) * 6.2831);
-      col += vec3(0.86, 0.82, 1.0) * star * tw * 0.95;
+      col += vec3(1.0, 0.88, 0.94) * star * tw * 0.95;
 
       float vig = smoothstep(1.28, 0.22, length(p * vec2(1.0, 1.18)));
       col *= mix(0.42, 1.0, vig);
@@ -76,7 +76,7 @@
       || canvas.getContext("experimental-webgl", { antialias: false, alpha: false });
     if (!gl) {
       canvas.style.background =
-        "radial-gradient(120% 90% at 18% 8%, #2a1050, #0a0612 55%, #040207 100%)";
+        "radial-gradient(120% 90% at 18% 8%, #501029, #12060b 55%, #040207 100%)";
       return;
     }
 
@@ -98,7 +98,7 @@
       gl.useProgram(prog);
     } catch {
       canvas.style.background =
-        "radial-gradient(120% 90% at 18% 8%, #2a1050, #0a0612 55%, #040207 100%)";
+        "radial-gradient(120% 90% at 18% 8%, #501029, #12060b 55%, #040207 100%)";
       return;
     }
 
@@ -157,13 +157,13 @@
       const grad = g.createRadialGradient(r, r, 0, r, r, r);
       if (hard) {
         grad.addColorStop(0, "rgba(255,255,255,1)");
-        grad.addColorStop(0.35, "rgba(244,232,255,0.95)");
-        grad.addColorStop(0.75, "rgba(214,180,255,0.35)");
-        grad.addColorStop(1, "rgba(200,160,255,0)");
+        grad.addColorStop(0.35, "rgba(254, 233, 240, 0.95)");
+        grad.addColorStop(0.75, "rgba(255, 180, 208, 0.35)");
+        grad.addColorStop(1, "rgba(255, 160, 196, 0)");
       } else {
         grad.addColorStop(0, "rgba(255,255,255,0.85)");
-        grad.addColorStop(0.5, "rgba(226,204,255,0.45)");
-        grad.addColorStop(1, "rgba(190,150,255,0)");
+        grad.addColorStop(0.5, "rgba(253, 206, 224, 0.45)");
+        grad.addColorStop(1, "rgba(255, 150, 191, 0)");
       }
       g.fillStyle = grad;
       g.beginPath();
@@ -291,9 +291,9 @@
       ctx.clearRect(0, 0, W, H);
 
       const bands = [
-        { top: 0.44, amp: 11, a: 0.07, b: 0.55, color: [168, 138, 226] },
-        { top: 0.62, amp: 15, a: 0.12, b: 3.10, color: [218, 198, 255] },
-        { top: 0.78, amp: 10, a: 0.19, b: 0.80, color: [246, 242, 255] },
+        { top: 0.44, amp: 11, a: 0.07, b: 0.55, color: [208, 120, 150] },
+        { top: 0.62, amp: 15, a: 0.12, b: 3.10, color: [255, 190, 210] },
+        { top: 0.78, amp: 10, a: 0.19, b: 0.80, color: [255, 240, 246] },
         { top: 0.90, amp: 5, a: 0.34, b: 2.20, color: [255, 255, 255] },
       ];
 
@@ -323,7 +323,7 @@
         const yEdge = H * 0.78 + ridge(x, 4.4, 0.8, 10);
         const y = yEdge + Math.random() * (H - yEdge) * 0.85;
         const r = Math.random() * 1.15 + 0.25;
-        ctx.fillStyle = `rgba(245,235,255,${0.10 + Math.random() * 0.42})`;
+        ctx.fillStyle = `rgba(255,236,244,${0.10 + Math.random() * 0.42})`;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();

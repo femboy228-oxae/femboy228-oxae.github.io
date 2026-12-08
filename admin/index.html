@@ -3,8 +3,8 @@
 <title>Панель управления — Wikihelp_Novarp</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=winter-v4-final">
-<link rel="stylesheet" href="/winter-theme.css" data-wfx="theme">
+<link rel="stylesheet" href="/style.css?v=crimson1">
+<link rel="stylesheet" href="/winter-theme.css?v=2" data-wfx="theme">
 <style>
   .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 120px; }
   .admin-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
@@ -12,34 +12,34 @@
   .admin-auth { display: grid; grid-template-columns: repeat(2, minmax(160px, 220px)) minmax(220px, 1fr) auto; gap: 8px; width: 100%; max-width: 860px; }
   .admin-auth label, .post-form label { display: grid; gap: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .admin-tabs { display: flex; gap: 6px; margin: 18px 0; flex-wrap: wrap; }
-  .admin-tabs button { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(20, 12, 32, .6); color: var(--text); cursor: pointer; }
-  .admin-tabs button[aria-selected="true"] { background: linear-gradient(120deg, #7c3aed, #c084fc); color: #fff; border-color: transparent; }
+  .admin-tabs button { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: rgba(32, 12, 20, .6); color: var(--text); cursor: pointer; }
+  .admin-tabs button[aria-selected="true"] { background: linear-gradient(120deg, #b01036, #e50974); color: #fff; border-color: transparent; }
   .admin-grid { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 16px; }
   .admin-list { display: grid; gap: 8px; align-content: start; }
-  .admin-item { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(20, 12, 32, .55); cursor: pointer; display: grid; gap: 3px; }
-  .admin-item[aria-current="true"] { border-color: #c084fc; box-shadow: 0 0 0 1px #c084fc inset; }
+  .admin-item { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(32, 12, 20, .55); cursor: pointer; display: grid; gap: 3px; }
+  .admin-item[aria-current="true"] { border-color: #e50974; box-shadow: 0 0 0 1px #e50974 inset; }
   .admin-item small { color: var(--muted); }
   .post-form { display: grid; gap: 12px; }
   .post-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .post-form input, .post-form textarea, .admin-auth input, .page-editor textarea {
     width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-    background: rgba(8, 4, 14, .75); color: var(--text); font: inherit;
+    background: rgba(14, 4, 8, .75); color: var(--text); font: inherit;
   }
   .post-form textarea { min-height: 220px; resize: vertical; }
   .post-form textarea[name=summary] { min-height: 70px; }
   .page-editor textarea { min-height: 60vh; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; tab-size: 2; }
   .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .admin-status { font-size: 14px; color: var(--muted); min-height: 20px; }
-  .admin-status.ok { color: #c4b5fd; } .admin-status.err { color: #f5a3c7; }
+  .admin-status.ok { color: #fdb5d4; } .admin-status.err { color: #ff86ac; }
   .admin-card { padding: 16px; }
   .admin-card h2 { margin: 0 0 10px; font-size: 18px; }
   .online-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0; }
-  .online-grid div { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(20, 12, 32, .55); }
-  .online-grid b { display: block; font-size: 28px; color: #e9d5ff; }
-  .danger { color: #f5a3c7 !important; }
+  .online-grid div { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(32, 12, 20, .55); }
+  .online-grid b { display: block; font-size: 28px; color: #fdd7e5; }
+  .danger { color: #ff86ac !important; }
   @media (max-width: 860px) { .admin-grid { grid-template-columns: 1fr; } .admin-auth { grid-template-columns: 1fr 1fr; } .post-form .row2 { grid-template-columns: 1fr; } }
 </style>
-<script src="/winter-shim.js?v=8" data-wfx="shim"></script>
+<script src="/winter-shim.js?v=9" data-wfx="shim"></script>
 </head>
 <body>
 <div class="admin-wrap">
@@ -124,5 +124,5 @@
   </section>
 </div>
 <script src="/admin/admin.js"></script>
-<script src="/winter-fx.js" data-wfx="fx" defer></script>
+<script src="/winter-fx.js?v=2" data-wfx="fx" defer></script>
 </body></html>

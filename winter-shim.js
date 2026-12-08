@@ -97,9 +97,61 @@
     `${ROOT}/_api/${encodeURIComponent(encodeURIComponent(key))}.json`,
     `${ROOT}/_api/${encodeURIComponent(key)}.json`,
   ];
+  // The deploy writes an index of available snapshots. Knowing the exact file up front
+  // skips the 404 probe chain that used to delay the map glyphs by half a second.
+  let snapIndex = null;
+  function snapshotIndex() {
+    if (!snapIndex) {
+      snapIndex = nativeFetch(`${ROOT}/_api/index.json`, { cache: "force-cache" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+    }
+    return snapIndex;
+  }
+  const snapKeyChoice = new Map();
+  const snapBodies = new Map();
+  async function pickSnapshotKey(p) {
+    if (snapKeyChoice.has(p)) return snapKeyChoice.get(p);
+    const idx = await snapshotIndex();
+    let picked = null;
+    if (idx && idx.files) {
+      const files = idx.files;
+      for (const key of reducedKeys(p)) {
+        if (files[key]) { picked = key; break; }
+      }
+      if (!picked) {
+        const base = p.split("?")[0];
+        const query = p.includes("?") ? new URLSearchParams(p.slice(p.indexOf("?") + 1)) : null;
+        let best = -1;
+        for (const key of Object.keys(files)) {
+          if (key.split("?")[0] !== base) continue;
+          const params = key.includes("?") ? new URLSearchParams(key.slice(key.indexOf("?") + 1)) : new URLSearchParams();
+          let fits = true;
+          for (const [k, v] of params) {
+            if (!query || query.get(k) !== v) { fits = false; break; }
+          }
+          if (fits && [...params].length > best) { best = [...params].length; picked = key; }
+        }
+      }
+    }
+    snapKeyChoice.set(p, picked);
+    return picked;
+  }
   async function snapshot(p) {
-    for (const key of reducedKeys(p)) {
-      for (const url of snapshotUrls(key)) {
+    const key = await pickSnapshotKey(p);
+    if (key) {
+      const body = snapBodies.get(key);
+      if (body != null) return new Response(body, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
+      const r = await nativeFetch(snapshotUrls(key)[0], { cache: "no-cache" });
+      if (r.ok) {
+        const text = await r.text();
+        if (snapBodies.size > 24) snapBodies.clear();
+        snapBodies.set(key, text);
+        return new Response(text, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8" } });
+      }
+    }
+    for (const fallbackKey of reducedKeys(p)) {
+      for (const url of snapshotUrls(fallbackKey)) {
         const r = await nativeFetch(url, { cache: "no-cache" });
         if (r.ok) return r;
       }

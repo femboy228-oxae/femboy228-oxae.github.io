@@ -31,7 +31,7 @@
   border-radius: var(--control-radius);
   cursor: pointer;
 }
-.tuning-check:hover, .tuning-check:has(:checked) { border-color: #8c67b1; background: #30243c; }
+.tuning-check:hover, .tuning-check:has(:checked) { border-color: #b4637c; background: #3c242d; }
 .tuning-check input { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
 .tuning-insurance .tuning-check { width: fit-content; max-width: 100%; color: var(--text); }
 .tuning-form > button { justify-self: start; }
@@ -51,12 +51,12 @@
 .tuning-summary .tuning-total {
   margin: 10px 0 4px;
   padding: 10px 12px;
-  border: 1px solid #654b81;
+  border: 1px solid #814b5f;
   border-radius: var(--control-radius);
-  background: #2d223a;
+  background: #3a222b;
 }
 .tuning-total dt { color: var(--text); }
-.tuning-total dd { color: #ead5ff; font-size: clamp(23px, 2.5vw, 35px); }
+.tuning-total dd { color: #fdd7e5; font-size: clamp(23px, 2.5vw, 35px); }
 .tuning-summary #tuning-status { margin: 9px 0 0; font-size: 13px; }
 .tuning-summary #tuning-status:empty { display: none; }
 @media (max-width: 960px) {
