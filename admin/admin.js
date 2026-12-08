@@ -155,7 +155,9 @@
       else if (page.sha) await delFile(`posts/${p.slug}/index.html`, page.sha, `unpublish: ${p.title}`);
       if (currentPost && currentPost.slug !== p.slug) { const old = await getFile(`posts/${currentPost.slug}/index.html`); if (old.sha) await delFile(`posts/${currentPost.slug}/index.html`, old.sha, `move: ${currentPost.slug}`); }
       status(st, "Готово. Сайт пересоберётся через 1–2 минуты.", "ok");
-      currentPost = p; await loadPosts();
+      // refresh from local state: a re-read right after a commit hits the CDN's stale copy
+      posts = currentPost ? posts.map((x) => (x.slug === currentPost.slug ? p : x)) : [p, ...posts];
+      currentPost = p; openPost(p);
     } catch (err) { status(st, err.message, "err"); }
   });
   $("#post-reset").addEventListener("click", () => openPost(null));
@@ -167,7 +169,8 @@
       await putFile("_data/posts.json", JSON.stringify(posts.filter((x) => x.slug !== currentPost.slug), null, 2), sha, `delete: ${currentPost.title}`);
       const page = await getFile(`posts/${currentPost.slug}/index.html`);
       if (page.sha) await delFile(`posts/${currentPost.slug}/index.html`, page.sha, `delete page: ${currentPost.slug}`);
-      currentPost = null; await loadPosts(); openPost(null); status(st, "Удалён.", "ok");
+      const gone = currentPost.slug;
+      currentPost = null; posts = posts.filter((x) => x.slug !== gone); openPost(null); status(st, "Удалён.", "ok");
     } catch (e) { status(st, e.message, "err"); }
   });
 

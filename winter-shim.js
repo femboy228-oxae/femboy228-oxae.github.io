@@ -83,7 +83,8 @@
   async function localPosts() {
     if (Date.now() - postsCache.at < 60_000) return postsCache.list;
     try {
-      const r = await nativeFetch(POSTS_FILE, { cache: "no-store" });
+      // one-minute bucket: the CDN holds files for 10 minutes, a fresh key skips its copy
+      const r = await nativeFetch(`${POSTS_FILE}?t=${Math.floor(Date.now() / 60_000)}`, { cache: "no-store" });
       const j = r.ok ? await r.json() : [];
       postsCache = { at: Date.now(), list: Array.isArray(j) ? j : j.posts || [] };
     } catch { postsCache.at = Date.now(); }
